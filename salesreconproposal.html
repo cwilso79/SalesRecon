@@ -210,19 +210,73 @@
         }
 
         /* ==========================================
-           Three Column Layout
+           Two Column Layout
            ========================================== */
-        .three-column-band {
+        .two-column-band {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 1fr 2fr;
             gap: var(--space-xl);
             margin-bottom: var(--space-2xl);
         }
 
         @media (max-width: 1024px) {
-            .three-column-band {
+            .two-column-band {
                 grid-template-columns: 1fr;
             }
+        }
+
+        .card-wide {
+            grid-column: span 1;
+        }
+
+        /* Features Grid Inside Card */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        @media (max-width: 900px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-group {
+            padding: var(--space-md);
+            background: var(--color-neutral-light);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--color-secondary);
+        }
+
+        .feature-group .data-source-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .label-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .feature-group .content-list li {
+            font-size: var(--font-size-sm);
+            padding: var(--space-xs) 0;
+            padding-left: var(--space-md);
+        }
+
+        .feature-group .content-list li::before {
+            width: 6px;
+            height: 6px;
+        }
+
+        .feature-group .content-list li strong {
+            color: var(--color-primary);
         }
 
         /* ==========================================
@@ -803,8 +857,17 @@
                 padding: 0.5cm 0;
             }
 
-            .three-column-band {
+            .two-column-band {
                 display: block;
+            }
+
+            .features-grid {
+                display: block;
+            }
+
+            .feature-group {
+                margin-bottom: 0.5cm;
+                page-break-inside: avoid;
             }
 
             .card {
@@ -898,8 +961,7 @@
             <a href="#" class="nav-brand" aria-label="Moody's Home">MOODY'S</a>
             <ul class="nav-links">
                 <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#data-features">Data &amp; Features</a></li>
-                <li><a href="#orbis-notes">Orbis Notes</a></li>
+                <li><a href="#whats-included">What's Included</a></li>
                 <li><a href="#calculator">Calculator</a></li>
                 <li><a href="#price-multipliers">Multipliers</a></li>
             </ul>
@@ -914,8 +976,8 @@
 
     <!-- Main Content -->
     <main id="main-content">
-        <!-- Three Column Band -->
-        <div class="three-column-band">
+        <!-- Two Column Layout: Pricing + What's Included -->
+        <div class="two-column-band">
             <!-- Column 1: Pricing Table -->
             <section id="pricing" class="card collapsible expanded" aria-labelledby="pricing-title">
                 <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="pricing-content">
@@ -966,50 +1028,68 @@
                 </div>
             </section>
 
-            <!-- Column 2: Data Content & Platform Features -->
-            <section id="data-features" class="card collapsible expanded" aria-labelledby="data-features-title">
-                <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="data-features-content">
-                    <h2 class="card-title" id="data-features-title">Data Content &amp; Platform Features</h2>
+            <!-- Column 2: What's Included (Consolidated Data, Features & Orbis) -->
+            <section id="whats-included" class="card collapsible expanded card-wide" aria-labelledby="whats-included-title">
+                <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="whats-included-content">
+                    <h2 class="card-title" id="whats-included-title">What's Included</h2>
                     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </div>
-                <div class="card-content" id="data-features-content">
-                    <p class="data-source-label">Data Content</p>
-                    <ul class="content-list" aria-label="Data content sources">
-                        <li>Customer SFDC data</li>
-                        <li>NewsEdge Data</li>
-                    </ul>
+                <div class="card-content" id="whats-included-content">
+                    <div class="features-grid">
+                        <!-- Data Sources -->
+                        <div class="feature-group">
+                            <p class="data-source-label">
+                                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                                Data Sources
+                            </p>
+                            <ul class="content-list" aria-label="Data sources">
+                                <li><strong>Customer SFDC Data</strong> – Your Salesforce CRM records</li>
+                                <li><strong>NewsEdge</strong> – Real-time news &amp; market signals</li>
+                                <li><strong>Orbis</strong> – Company hierarchy, ownership &amp; financials</li>
+                            </ul>
+                        </div>
 
-                    <p class="data-source-label">Platform Features</p>
-                    <ul class="content-list" aria-label="Platform features">
-                        <li>External Signal Qualification</li>
-                        <li>Strategic Brief Generation</li>
-                        <li>High-Context Buying Insight</li>
-                        <li>Structured Account Intelligence</li>
-                        <li>Persistent Institutional Memory</li>
-                        <li>Continuous Learning Engine</li>
-                        <li>Unified Decision-Support Layer</li>
-                        <li>Sales Decision Engine &amp; Coach</li>
-                    </ul>
-                </div>
-            </section>
+                        <!-- Intelligence & Insights -->
+                        <div class="feature-group">
+                            <p class="data-source-label">
+                                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                </svg>
+                                Intelligence &amp; Insights
+                            </p>
+                            <ul class="content-list" aria-label="Intelligence features">
+                                <li><strong>External Signal Qualification</strong> – Orbis-informed signal scoring</li>
+                                <li><strong>Strategic Brief Generation</strong> – Orbis-anchored account briefs</li>
+                                <li><strong>High-Context Buying Insight</strong> – Understand buyer intent</li>
+                                <li><strong>Structured Account Intelligence</strong> – Hierarchy &amp; materiality reasoning</li>
+                            </ul>
+                        </div>
 
-            <!-- Column 3: Orbis Notes -->
-            <section id="orbis-notes" class="card collapsible expanded" aria-labelledby="orbis-notes-title">
-                <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="orbis-notes-content">
-                    <h2 class="card-title" id="orbis-notes-title">Orbis Notes</h2>
-                    <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                </div>
-                <div class="card-content" id="orbis-notes-content">
-                    <ul class="content-list" aria-label="Orbis integration notes">
-                        <li>Orbis-informed signal qualification</li>
-                        <li>Orbis-based hierarchy, ownership, and materiality reasoning</li>
-                        <li>Orbis-anchored strategic briefs and guidance</li>
-                        <li>Stable entity context inside SalesRecon's memory layer</li>
-                    </ul>
+                        <!-- Platform Capabilities -->
+                        <div class="feature-group">
+                            <p class="data-source-label">
+                                <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                                Platform Capabilities
+                            </p>
+                            <ul class="content-list" aria-label="Platform capabilities">
+                                <li><strong>Persistent Institutional Memory</strong> – Entity context that persists</li>
+                                <li><strong>Continuous Learning Engine</strong> – Adapts to your patterns</li>
+                                <li><strong>Unified Decision-Support Layer</strong> – Single pane of glass</li>
+                                <li><strong>Sales Decision Engine &amp; Coach</strong> – AI-powered guidance</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
