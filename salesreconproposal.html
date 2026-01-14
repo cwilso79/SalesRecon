@@ -384,6 +384,11 @@
             border-radius: 50%;
         }
 
+        .content-list li strong {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
         .data-source-label {
             font-size: var(--font-size-xs);
             font-weight: 600;
@@ -898,8 +903,8 @@
             <a href="#" class="nav-brand" aria-label="Moody's Home">MOODY'S</a>
             <ul class="nav-links">
                 <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#data-features">Data &amp; Features</a></li>
-                <li><a href="#orbis-notes">Orbis Notes</a></li>
+                <li><a href="#data-sources">Data Sources</a></li>
+                <li><a href="#platform-features">Features</a></li>
                 <li><a href="#calculator">Calculator</a></li>
                 <li><a href="#price-multipliers">Multipliers</a></li>
             </ul>
@@ -966,49 +971,41 @@
                 </div>
             </section>
 
-            <!-- Column 2: Data Content & Platform Features -->
-            <section id="data-features" class="card collapsible expanded" aria-labelledby="data-features-title">
-                <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="data-features-content">
-                    <h2 class="card-title" id="data-features-title">Data Content &amp; Platform Features</h2>
+            <!-- Column 2: Data Sources -->
+            <section id="data-sources" class="card collapsible expanded" aria-labelledby="data-sources-title">
+                <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="data-sources-content">
+                    <h2 class="card-title" id="data-sources-title">Data Sources</h2>
                     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </div>
-                <div class="card-content" id="data-features-content">
-                    <p class="data-source-label">Data Content</p>
-                    <ul class="content-list" aria-label="Data content sources">
-                        <li>Customer SFDC data</li>
-                        <li>NewsEdge Data</li>
-                    </ul>
-
-                    <p class="data-source-label">Platform Features</p>
-                    <ul class="content-list" aria-label="Platform features">
-                        <li>External Signal Qualification</li>
-                        <li>Strategic Brief Generation</li>
-                        <li>High-Context Buying Insight</li>
-                        <li>Structured Account Intelligence</li>
-                        <li>Persistent Institutional Memory</li>
-                        <li>Continuous Learning Engine</li>
-                        <li>Unified Decision-Support Layer</li>
-                        <li>Sales Decision Engine &amp; Coach</li>
+                <div class="card-content" id="data-sources-content">
+                    <ul class="content-list" aria-label="Data sources">
+                        <li><strong>Customer SFDC Data</strong> – Your Salesforce CRM records</li>
+                        <li><strong>NewsEdge</strong> – Real-time news and market signals</li>
+                        <li><strong>Orbis</strong> – Company hierarchy, ownership, and financials</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- Column 3: Orbis Notes -->
-            <section id="orbis-notes" class="card collapsible expanded" aria-labelledby="orbis-notes-title">
-                <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="orbis-notes-content">
-                    <h2 class="card-title" id="orbis-notes-title">Orbis Notes</h2>
+            <!-- Column 3: Platform Features -->
+            <section id="platform-features" class="card collapsible expanded" aria-labelledby="platform-features-title">
+                <div class="card-header" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="true" aria-controls="platform-features-content">
+                    <h2 class="card-title" id="platform-features-title">Platform Features</h2>
                     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </div>
-                <div class="card-content" id="orbis-notes-content">
-                    <ul class="content-list" aria-label="Orbis integration notes">
-                        <li>Orbis-informed signal qualification</li>
-                        <li>Orbis-based hierarchy, ownership, and materiality reasoning</li>
-                        <li>Orbis-anchored strategic briefs and guidance</li>
-                        <li>Stable entity context inside SalesRecon's memory layer</li>
+                <div class="card-content" id="platform-features-content">
+                    <ul class="content-list" aria-label="Platform features with Orbis integration">
+                        <li><strong>External Signal Qualification</strong> – Orbis-informed scoring</li>
+                        <li><strong>Strategic Brief Generation</strong> – Orbis-anchored briefs</li>
+                        <li><strong>Structured Account Intelligence</strong> – Hierarchy and materiality reasoning</li>
+                        <li><strong>High-Context Buying Insight</strong> – Understand buyer intent</li>
+                        <li><strong>Persistent Institutional Memory</strong> – Stable entity context</li>
+                        <li><strong>Continuous Learning Engine</strong> – Adapts to your patterns</li>
+                        <li><strong>Unified Decision-Support Layer</strong> – Single pane of glass</li>
+                        <li><strong>Sales Decision Engine</strong> – AI-powered guidance</li>
                     </ul>
                 </div>
             </section>
